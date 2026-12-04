@@ -51,8 +51,8 @@ export default {
                     'Tüm kayıt boyunca process_temp_c: en küçük 18,1, ortalama 25,0, en büyük 32,2, RMS 25,3, standart sapma 3,6. Kapsam satırı “Whole record” diyor.',
                 ]),
                 pt('gauge', ['Gauge cell', 'Gösterge hücresi'], [
-                    'One value of process_temp_c against green, yellow and red bands. Give the bands limits from a specification before reading them as a verdict.',
-                    'process_temp_c’nin bir değeri yeşil, sarı ve kırmızı bantlara karşı. Onları bir hüküm olarak okumadan önce bantlara bir spesifikasyondan sınırlar verin.',
+                    'One value of process_temp_c against green, yellow and red bands. Amplitude chooses what that value is: Raw is the sample under the navigator cursor, while Mean, RMS or Peak summarise the selected region. Give the bands limits from a specification before reading them as a verdict.',
+                    'process_temp_c’nin bir değeri yeşil, sarı ve kırmızı bantlara karşı. Amplitude bu değerin ne olduğunu seçer: Raw, navigator imlecinin altındaki örnektir; Mean, RMS veya Peak ise seçili bölgeyi özetler. Onları bir hüküm olarak okumadan önce bantlara bir spesifikasyondan sınırlar verin.',
                 ]),
             ],
         },
@@ -69,8 +69,8 @@ export default {
                     'Kaynağın tüm kanalları. Bir hücre seçin, sonra göstermesi gereken kanalları işaretleyin; All ve None seçili hücreye uygulanır.',
                 ]),
                 pt('cell', ['Cell header', 'Hücre başlığı'], [
-                    'The header names the chart type and its channels, so you can check each assignment at a glance.',
-                    'Başlık grafik türünü ve kanallarını adlandırır; böylece her atamayı bir bakışta kontrol edebilirsiniz.',
+                    'In Edit mode each cell has a header naming the chart type and its channels, so you can check each assignment at a glance. Outside Edit mode the header is hidden and the chart uses the whole cell; the selected cell is outlined.',
+                    'Edit modunda her hücrenin grafik türünü ve kanallarını adlandıran bir başlığı vardır; böylece her atamayı bir bakışta kontrol edebilirsiniz. Edit modu dışında başlık gizlenir ve grafik hücrenin tamamını kullanır; seçili hücrenin çevresi çizilir.',
                 ]),
             ],
         },
@@ -83,8 +83,8 @@ export default {
             ],
             points: [
                 pt('settings', ['Cell settings', 'Hücre ayarları'], [
-                    'Dashboard switches (Dual Cursor, Couple cursors across charts) followed by the line chart’s own options: grid, legend, tooltips, Y auto-scale, line width, mouse axes, secondary and logarithmic axes, and ISO 20816-3 severity zones for the chosen machine group.',
-                    'Pano anahtarları (Dual Cursor, Couple cursors across charts), ardından çizgi grafiğinin kendi seçenekleri: ızgara, lejant, ipuçları, Y otomatik ölçek, çizgi kalınlığı, fare eksenleri, ikincil ve logaritmik eksenler ve seçilen makine grubu için ISO 20816-3 şiddet bölgeleri.',
+                    'Dashboard switches (Dual Cursor, Couple cursors across charts) followed by the line chart’s own options: grid, legend, tooltips, Y auto-scale, line width, mouse axes, secondary and logarithmic axes. Under Graphs, Rows and Columns split the cell into several graphs, for example 3 × 1 for three graphs one above the other; click a graph, then tick its channels in Signals. Every option applies to all graphs of the cell.',
+                    'Pano anahtarları (Dual Cursor, Couple cursors across charts), ardından çizgi grafiğinin kendi seçenekleri: ızgara, lejant, ipuçları, Y otomatik ölçek, çizgi kalınlığı, fare eksenleri, ikincil ve logaritmik eksenler. Graphs altında Rows ve Columns hücreyi birkaç grafiğe böler; örneğin 3 × 1 alt alta üç grafik verir. Bir grafiğe tıklayın, sonra kanallarını Signals’ta işaretleyin. Her seçenek hücredeki tüm grafiklere uygulanır.',
                 ]),
                 pt('cell', ['Selected cell', 'Seçili hücre'], [
                     'Click a cell to select it; Settings and Stats follow the selection.',
