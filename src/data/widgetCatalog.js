@@ -352,7 +352,7 @@ export const WIDGET_CATALOG = [
             widget('time_graphics', 'Time Graphics'),
             widget('align_compare', 'Align / Compare'),
             widget('frequency_domain', 'Frequency Domain'),
-            widget('order_map_view', 'Order Map View (2D / VTK 3D)'),
+            widget('order_map_view', 'Order Map View'),
     ]),
     category('reporting', [
             widget('intelligent_report', 'Intelligent Report'),
