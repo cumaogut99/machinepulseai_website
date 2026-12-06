@@ -109,7 +109,7 @@ export default {
         footer: { navigation: 'Footer navigation', tour: 'Product Tour', contact: 'Contact', partnership: 'Investment & partnerships' },
         roadmap: {
             eyebrow: 'Roadmap',
-            title: 'From recorded data to live measurement',
+            title: 'From recorded data to machine health',
             description: 'MachinePulseAI is being built in stages. What you can use today is kept separate from what comes next.',
             phases: {
                 analysis: {
@@ -121,7 +121,17 @@ export default {
                 acquisition: {
                     label: 'Phase 2 · Next',
                     title: 'Live data acquisition',
-                    description: 'Live measurement in the same workspace: data-acquisition hardware that exposes an API, microcontroller boards such as STM32, lab instruments such as oscilloscopes, and vehicle buses such as CAN and OBD.',
+                    description: 'Live measurement will come to the same workspace where you analyze. Data from different sources will share one time axis, and when the recording stops it will open straight into analysis with no conversion step. The sources we plan to support:',
+                    sources: [
+                        { id: 'daq', title: 'Data-acquisition hardware', detail: 'DAQ devices and measurement modules that offer a software interface (API or SDK).' },
+                        { id: 'vehicle', title: 'Vehicle controllers', detail: 'ECUs, battery management systems and drive controllers over CAN, CAN FD, J1939, XCP and OBD.' },
+                        { id: 'aero', title: 'Aircraft and defense systems', detail: 'Flight control computers and avionics data buses such as MIL-STD-1553 and ARINC 429, plus IRIG-106 flight-test recordings.' },
+                        { id: 'industrial', title: 'Industrial controllers', detail: 'PLCs and automation systems over OPC UA and Modbus.' },
+                        { id: 'embedded', title: 'Microcontroller boards', detail: 'Your own boards, such as STM32, over serial, USB or the network. We plan to provide a simple streaming protocol for the board side.' },
+                        { id: 'instruments', title: 'Lab instruments', detail: 'Oscilloscopes and similar instruments over SCPI/VISA. Most oscilloscopes deliver captures in blocks rather than a continuous stream, and the software will show that difference.' },
+                        { id: 'remote', title: 'Remote IoT devices', detail: 'Field sensors and edge devices over MQTT and OPC UA. If the connection drops, data waits on the device and is sent later.' },
+                        { id: 'custom', title: 'Your own adapter', detail: 'An open connection interface, so you can add a source that is not on this list yourself.' },
+                    ],
                     goal: 'Bring measurement and analysis together: watch the signal while the test runs and catch a problem before the test is over.',
                 },
                 domains: {
@@ -130,8 +140,14 @@ export default {
                     description: 'The areas the module library labels as coming later: acoustics and NVH, control and mechatronics, electrical and power, materials and durability, thermodynamics and fluids, vehicle and powertrain, and machine learning.',
                     goal: 'Open the same data infrastructure and engine to more engineering disciplines.',
                 },
+                health: {
+                    label: 'Phase 4 · Planned',
+                    title: 'Infrastructure for machine health and predictive maintenance',
+                    description: 'We do not plan to run machine-health monitoring as a service. Instead, we want a company’s own engineers to be able to build it on MachinePulseAI: continuous recording from the live sources, condition indicators per machine (RMS, kurtosis, bearing and gear frequencies, order amplitudes) tracked over time, comparison against a reference state, threshold and alarm rules, several machines on one screen, and running models trained on your own data.',
+                    goal: 'The team that knows the machine and its data makes the maintenance decision. Data and algorithms stay with the company; we provide the infrastructure to build and run them.',
+                },
             },
-            note: 'Phases 2 and 3 describe planned scope. They are not available today and carry no delivery date.',
+            note: 'Phases 2, 3 and 4 describe planned scope. They are not available today and carry no delivery date.',
             link: 'Browse the modules available today',
         },
         contact: {
@@ -254,7 +270,7 @@ export default {
         footer: { navigation: 'Alt menü', tour: 'Ürün Turu', contact: 'İletişim', partnership: 'Yatırım ve iş birliği' },
         roadmap: {
             eyebrow: 'Yol haritası',
-            title: 'Kayıtlı veriden canlı ölçüme',
+            title: 'Kayıtlı veriden makine sağlığına',
             description: 'MachinePulseAI aşamalı olarak geliştiriliyor. Bugün kullanabildikleriniz ile sıradaki adımlar burada ayrı gösterilir.',
             phases: {
                 analysis: {
@@ -266,7 +282,17 @@ export default {
                 acquisition: {
                     label: 'Faz 2 · Sırada',
                     title: 'Canlı veri toplama',
-                    description: 'Aynı çalışma alanında canlı ölçüm: API sunan veri toplama donanımları, STM32 gibi mikrodenetleyici kartları, osiloskop gibi laboratuvar cihazları ve CAN, OBD gibi araç haberleşme hatları.',
+                    description: 'Canlı ölçüm, analiz yaptığınız aynı çalışma alanına gelecek. Farklı kaynaklardan gelen veriler ortak bir zaman ekseninde birleşecek; kayıt bittiğinde dosya ayrıca dönüştürülmeden analize açılacak. Desteklemeyi planladığımız kaynaklar:',
+                    sources: [
+                        { id: 'daq', title: 'Veri toplama donanımları', detail: 'Yazılım arayüzü (API veya SDK) sunan DAQ cihazları ve ölçüm modülleri.' },
+                        { id: 'vehicle', title: 'Araç kontrolcüleri', detail: 'ECU, batarya yönetim sistemi ve sürücü kartları; CAN, CAN FD, J1939, XCP ve OBD üzerinden.' },
+                        { id: 'aero', title: 'Hava aracı ve savunma sistemleri', detail: 'Uçuş kontrol bilgisayarı ve MIL-STD-1553, ARINC 429 gibi aviyonik veri yolları; IRIG-106 uçuş testi kayıtları.' },
+                        { id: 'industrial', title: 'Endüstriyel kontrolcüler', detail: 'PLC ve otomasyon sistemleri; OPC UA ve Modbus üzerinden.' },
+                        { id: 'embedded', title: 'Mikrodenetleyici kartları', detail: 'STM32 gibi kendi geliştirdiğiniz kartlar; seri port, USB veya ağ üzerinden. Kart tarafı için basit bir akış protokolü sunmayı planlıyoruz.' },
+                        { id: 'instruments', title: 'Laboratuvar cihazları', detail: 'Osiloskop ve benzeri cihazlar; SCPI/VISA üzerinden. Çoğu osiloskop veriyi sürekli akış olarak değil parça parça yakalayarak verir, yazılım bu farkı gösterecek.' },
+                        { id: 'remote', title: 'Uzaktaki IoT cihazları', detail: 'Sahadaki sensörler ve kenar cihazları; MQTT ve OPC UA üzerinden. Bağlantı koptuğunda veri cihazda bekler, bağlantı gelince aktarılır.' },
+                        { id: 'custom', title: 'Kendi adaptörünüz', detail: 'Listede olmayan bir kaynağı kendiniz ekleyebilmeniz için açık bir bağlantı arayüzü.' },
+                    ],
                     goal: 'Ölçümü ve analizi aynı yerde buluşturmak: test sürerken sinyali izlemek ve sorunu test bitmeden fark etmek.',
                 },
                 domains: {
@@ -275,8 +301,14 @@ export default {
                     description: 'Modül kütüphanesinde sonraki sürüm etiketiyle gösterilen alanlar: akustik ve NVH, kontrol ve mekatronik, elektrik ve güç, malzeme ve dayanıklılık, termodinamik ve akışkanlar, araç ve güç aktarma, makine öğrenmesi.',
                     goal: 'Aynı veri altyapısını ve motoru yeni mühendislik disiplinlerine açmak.',
                 },
+                health: {
+                    label: 'Faz 4 · Planlanan',
+                    title: 'Makine sağlığı ve kestirimci bakım altyapısı',
+                    description: 'Makine sağlığı izlemeyi bir hizmet olarak vermeyi planlamıyoruz. Amacımız, şirketlerin kendi mühendislerinin bunu MachinePulseAI üzerinde kurabilmesi: canlı kaynaklardan sürekli kayıt, her makine için durum göstergelerinin (RMS, kurtosis, rulman ve dişli frekansları, order genlikleri) zaman içinde izlenmesi, referans durumla karşılaştırma, eşik ve alarm kuralları, birden çok makinenin aynı ekranda takibi ve kendi verinizle eğittiğiniz modellerin çalıştırılması.',
+                    goal: 'Bakım kararını makineyi ve verisini en iyi tanıyan ekip verir. Veri ve algoritmalar şirkette kalır; biz bunları kurup çalıştırmaya yarayan altyapıyı sağlarız.',
+                },
             },
-            note: 'Faz 2 ve Faz 3 planlanan kapsamı anlatır. Bugün kullanılamaz ve teslim tarihi içermez.',
+            note: 'Faz 2, 3 ve 4 planlanan kapsamı anlatır. Bugün kullanılamaz ve teslim tarihi içermez.',
             link: 'Bugün kullanılabilen modüllere göz atın',
         },
         contact: {

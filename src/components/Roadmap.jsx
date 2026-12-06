@@ -7,7 +7,25 @@ const PHASES = [
     { id: 'analysis', current: true },
     { id: 'acquisition' },
     { id: 'domains' },
+    { id: 'health' },
 ]
+
+/** Optional per-phase list of planned items (e.g. live data sources). */
+function PhaseSources({ phaseId }) {
+    const { t } = useTranslation()
+    const sources = t(`site.roadmap.phases.${phaseId}.sources`, { returnObjects: true })
+    if (!Array.isArray(sources) || sources.length === 0) return null
+    return (
+        <ul className="grid sm:grid-cols-2 gap-3">
+            {sources.map(({ id, title, detail }) => (
+                <li key={id} className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+                    <p className="text-sm font-semibold text-slate-200 mb-1">{title}</p>
+                    <p className="text-sm text-slate-400 leading-relaxed">{detail}</p>
+                </li>
+            ))}
+        </ul>
+    )
+}
 
 /** Staged product scope as a vertical timeline (About page). */
 export default function Roadmap() {
@@ -31,6 +49,7 @@ export default function Roadmap() {
                                 </span>
                                 <h3 className="text-xl sm:text-2xl font-semibold">{t(`site.roadmap.phases.${id}.title`)}</h3>
                                 <p className="text-slate-300 leading-relaxed">{t(`site.roadmap.phases.${id}.description`)}</p>
+                                <PhaseSources phaseId={id} />
                                 <p className="text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-4">{t(`site.roadmap.phases.${id}.goal`)}</p>
                                 {current && (
                                     <Link to="/widgets" className="text-sm text-neon-cyan hover:text-white focus-visible:outline focus-visible:outline-neon-cyan">

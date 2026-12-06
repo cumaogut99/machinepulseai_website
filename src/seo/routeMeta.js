@@ -31,11 +31,11 @@ export const ROUTE_META = {
     '/about': {
         en: {
             title: `About — ${BRAND}`,
-            description: 'MachinePulseAI’s vision, why now, how we build the product, and the roadmap from recorded-data analysis to live measurement.',
+            description: 'MachinePulseAI’s vision, why now, how we build the product, and the roadmap from recorded-data analysis to live measurement and machine health.',
         },
         tr: {
             title: `Hakkında — ${BRAND}`,
-            description: 'MachinePulseAI’ın vizyonu, neden şimdi, ürünü nasıl geliştirdiğimiz ve kayıtlı veri analizinden canlı ölçüme uzanan yol haritası.',
+            description: 'MachinePulseAI’ın vizyonu, neden şimdi, ürünü nasıl geliştirdiğimiz ve kayıtlı veri analizinden canlı ölçüme ve makine sağlığına uzanan yol haritası.',
         },
     },
     '/product': {
