@@ -28,7 +28,7 @@ export const LEARNING_WIDGET_DETAILS = Object.fromEntries(
                 formulas: page.formulas,
                 steps: page.steps.map(({ name, desc }) => ({ step: name, detail: desc })),
                 assumptions: page.pitfalls, outputs: page.outputs,
-                exampleMetrics: [{ label: page.example.title, value: page.example.value, desc: page.example.explanation }],
+                exampleMetrics: page.example ? [{ label: page.example.title, value: page.example.value, desc: page.example.explanation }] : [],
             }]
         })),
     }]),

@@ -56,14 +56,14 @@ export const CORE_CONTENT_CATEGORIES = [
             {
                 id: 'data_merger',
                 en: {
-                    name: 'Data Merger',
-                    summary: 'Combines two data sources vertically (append rows) or horizontally (join columns).',
-                    theory: 'Test campaigns rarely produce a single file. The Data Merger stitches sources together: vertically when you have repeated runs of the same channel layout (concatenate by time), or horizontally when separate DAQ systems recorded different channels of the same event (align by time and join). Time-axis alignment is handled so that channels with slightly different sample clocks line up correctly.',
+                    name: 'File Merger',
+                    summary: 'Stack selected recordings by channel name or add sensor columns by row position.',
+                    theory: 'Review the order, headers and time axes of selected files before merging. Compatible single-file MPAI recordings also support virtual analysis without copying samples.',
                 },
                 tr: {
                     name: 'File Merger',
-                    summary: 'İki veri kaynağını dikey (satır ekleme) veya yatay (sütun birleştirme) olarak birleştirir.',
-                    theory: 'Test kampanyaları nadiren tek bir dosya üretir. File Merger kaynakları birbirine diker: aynı kanal düzeninin tekrarlı koşularında dikey (zamana göre art arda ekleme), ya da ayrı DAQ sistemleri aynı olayın farklı kanallarını kaydettiğinde yatay (zamana göre hizalayıp birleştirme). Zaman ekseni hizalaması ele alınır; böylece örnekleme saatleri hafif farklı olan kanallar doğru biçimde üst üste gelir.',
+                    summary: 'Seçili kayıtları kanal adına göre alt alta, sensör sütunlarını satır sırasına göre yan yana birleştirir.',
+                    theory: 'Birleştirmeden önce dosya sırasını, başlıkları ve zaman eksenlerini kontrol edin. Uyumlu, tek dosyalı MPAI kayıtlarını örnekleri kopyalamadan birlikte analiz edebilirsiniz.',
                 },
             },
             {

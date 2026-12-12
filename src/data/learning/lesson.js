@@ -24,14 +24,14 @@ export function lesson(record) {
             inputs: rows(record.inputs),
             controls: rows(record.controls),
             concepts: rows(record.concepts),
-            steps: rows(record.steps),
-            outputs: rows(record.outputs),
-            pitfalls: rows(record.pitfalls),
-            formulas: record.math.map(([latex, en, tr, enWhere, trWhere, param]) => ({
+            steps: rows(record.steps ?? []),
+            outputs: rows(record.outputs ?? []),
+            pitfalls: rows(record.pitfalls ?? []),
+            formulas: (record.math ?? []).map(([latex, en, tr, enWhere, trWhere, param]) => ({
                 latex, title: index ? tr : en, where: index ? trWhere : enWhere,
                 ...(param && { param: param[index] }),
             })),
-            example: {
+            example: record.example && {
                 title: record.example[index], value: record.example[index + 2],
                 explanation: record.example[index + 4],
             },

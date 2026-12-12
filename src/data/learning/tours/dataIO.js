@@ -113,85 +113,89 @@ export default {
             id: 'scan',
             tab: ['Scan and check', 'Tarama ve kontrol'],
             summary: [
-                'Nine parts of one test (part01 … part09, CSV and TXT) found in a folder. Each was inspected: the header line, the first data line, the estimated rows and the number of channels.',
-                'Bir klasörde bulunan, aynı teste ait dokuz parça (part01 … part09, CSV ve TXT). Her biri incelendi: başlık satırı, ilk veri satırı, tahmini satır sayısı ve kanal sayısı.',
+                'Nine CSV and TXT files contain the same three channels. In part01 the header is on row 1. In part09 it follows eight lines of notes.',
+                'Dokuz CSV ve TXT dosyasında aynı üç kanal var. Başlık part01’de ilk satırda, part09’da ise sekiz satırlık notun altında.',
             ],
             points: [
                 pt('folder', ['Source Folder', 'Kaynak klasör'], [
-                    'Browse… chooses the folder and Scan Folder inspects it. Tick Include subfolders when the logger stores parts in daily or hourly folders. The line below reports how many supported files were found; compare it with the number of parts you expect.',
-                    'Browse… klasörü seçer, Scan Folder inceler. Kaydedici parçaları günlük veya saatlik klasörlere yazıyorsa Include subfolders’ı işaretleyin. Alttaki satır kaç desteklenen dosya bulunduğunu bildirir; bunu beklediğiniz parça sayısıyla karşılaştırın.',
+                    'Scan the folder containing the pump test. Compare the file count under Include subfolders with the number of parts in your test log.',
+                    'Pompa testine ait klasörü tarayın. Include subfolders altında görünen dosya sayısını test günlüğünüzdeki parça sayısıyla karşılaştırın.',
                 ]),
-                pt('files', ['Files and Detected Layout', 'Dosyalar ve algılanan düzen'], [
-                    'One row per file. Header and Data starts give the line numbers that were recognised: the header is on line 1 in part01 but on line 9 in part09, because each part carries a different number of note lines at the top, and every one was found correctly. Confidence 100 % and Status Ready mean the file can be merged. Untick Use to leave a file out.',
-                    'Her dosya için bir satır. Header ve Data starts tanınan satır numaralarını verir: başlık part01’de 1. satırda, part09’da ise 9. satırdadır, çünkü her parçanın başında farklı sayıda not satırı vardır; hepsi doğru bulunmuş. Confidence %100 ve Status Ready, dosyanın birleştirilebileceği anlamına gelir. Bir dosyayı dışarıda bırakmak için Use işaretini kaldırın.',
+                pt('files', ['Files and Detected Layout', 'Dosyalar ve satır düzeni'], [
+                    'Check Use, Header and Data starts. A tilde (~) marks an estimated row count. Ready tells you the file passed inspection, but you still decide whether it belongs in the test.',
+                    'Use, Header ve Data starts sütunlarını kontrol edin. ~ işareti tahmini satır sayısını gösterir. Ready, dosyanın ilk kontrolden geçtiğini belirtir. Teste ait olmayan kayıtların işaretini kaldırın.',
                 ]),
-                pt('sort', ['Order and Auto sort', 'Sıralama ve Auto sort'], [
-                    'The Order column is the order of joining. Natural sorts numbers the way people read them (part2 before part10); Name A-Z sorts letter by letter; Oldest and Newest use the file dates. Move Up and Move Down correct single files by hand.',
-                    'Order sütunu birleştirme sırasıdır. Natural numaraları insanların okuduğu gibi sıralar (part2, part10’dan önce); Name A-Z harf harf sıralar; Oldest ve Newest dosya tarihlerini kullanır. Move Up ve Move Down tek tek dosyaları elle düzeltir.',
+                pt('sort', ['Order and Auto sort', 'Birleştirme sırası'], [
+                    'The first file in Order supplies the first samples. For numbered segments such as part01 and part02, choose Natural and check the sequence.',
+                    'Order sütunundaki ilk dosya kaydın başlangıcını oluşturur. part01 ve part02 gibi numaralı parçalar için Natural seçip sırayı kontrol edin.',
                 ]),
                 pt('preview', ['Table Preview', 'Tablo önizlemesi'], [
-                    'The first rows of the selected file with the role of each line: the blue line is the header (Time, Acceleration, Temperature), the green line is the first data line. Lines above them are skipped.',
-                    'Seçili dosyanın ilk satırları ve her satırın rolü: mavi satır başlıktır (Time, Acceleration, Temperature), yeşil satır ilk veri satırıdır. Bunların üstündeki satırlar atlanır.',
+                    'The blue row contains Time, Acceleration and Temperature. The green row is the first sample. Check that a unit or note has not been mistaken for a sample.',
+                    'Mavi satırda Time, Acceleration ve Temperature başlıkları, yeşil satırda ilk örnek var. Birim veya açıklama satırının veri olarak algılanmadığını kontrol edin.',
                 ]),
-                pt('rowlayout', ['Correcting the row layout', 'Satır düzenini düzeltmek'], [
-                    'If a role is wrong, click the right line in the preview and use Selected -> Header or Selected -> Data Start, or type the numbers, then press Apply Row Layout. Review Rows opens the same check in a separate window.',
-                    'Bir rol yanlışsa önizlemede doğru satıra tıklayıp Selected -> Header veya Selected -> Data Start’ı kullanın ya da numaraları yazın, sonra Apply Row Layout’a basın. Review Rows aynı kontrolü ayrı bir pencerede açar.',
+                pt('rowlayout', ['Apply Row Layout', 'Satırları düzeltme'], [
+                    'Select a preview row and assign it with Selected → Header or Selected → Data Start. Press Apply Row Layout to use the new boundaries.',
+                    'Önizlemede doğru satırı seçin. Selected → Header ile başlığı, Selected → Data Start ile ilk veri satırını belirtin. Apply Row Layout ile uygulayın.',
+                ]),
+                pt('review', ['Review Rows', 'Review Rows ile zaman seçimi'], [
+                    'Select a file, then open Review Rows between Move Down and Auto sort. Time axis lets you use any named column or generate an axis from a known sample rate.',
+                    'Dosyayı seçip Move Down ile Auto sort arasındaki Review Rows’a basın. Time axis alanında istediğiniz sütunu seçebilir veya bilinen örnekleme hızından zaman üretebilirsiniz.',
                 ]),
                 pt('plan', ['Merge Plan', 'Birleştirme planı'], [
-                    'Stack rows puts the parts one after another, matching channels by name. Time handling “Auto” keeps real clock times and continues the clock when a part restarts at zero. The grey text under the settings repeats exactly what each choice does.',
-                    'Stack rows parçaları arka arkaya koyar ve kanalları adlarına göre eşleştirir. Time handling “Auto” gerçek saat zamanlarını korur ve bir parça sıfırdan başlıyorsa saati devam ettirir. Ayarların altındaki gri metin her seçimin tam olarak ne yaptığını tekrarlar.',
+                    'Each file in this recording starts at zero. With Stack rows and Auto, the next part continues from the last sample of the previous part.',
+                    'Bu kayıtta her dosya sıfırdan başlıyor. Stack rows ve Auto seçildiğinde sonraki parça öncekinin son örneğinden itibaren devam eder.',
                 ]),
-                pt('diagnostics', ['Diagnostics', 'Tanılar'], [
-                    'Errors, warnings and notes with a code and the file they concern. Here there are no errors and one note: nine files are selected. Read this list before merging; Copy Diagnostics puts it on the clipboard for a report.',
-                    'Bir kod ve ilgili dosyayla birlikte hatalar, uyarılar ve notlar. Burada hata yok, bir not var: dokuz dosya seçili. Birleştirmeden önce bu listeyi okuyun; Copy Diagnostics rapor için panoya kopyalar.',
+                pt('virtual', ['Virtual multi-file analysis', 'Sanal birleştirme'], [
+                    'The option is disabled here because the selected files are CSV and TXT. Merge Files creates a separate session dataset.',
+                    'Seçili kaynaklar CSV ve TXT olduğu için bu seçenek kapalı. Merge Files ile oturumda ayrı bir veri kümesi oluşturabilirsiniz.',
                 ]),
-                pt('merge', ['Merge Files', 'Merge Files (dosyaları birleştir)'], [
-                    'Writes the merged dataset and opens it as the active source. It does not change the original files.',
-                    'Birleşik veri kümesini yazar ve etkin kaynak olarak açar. Orijinal dosyaları değiştirmez.',
+                pt('diagnostics', ['Diagnostics', 'Birleştirme öncesi kontroller'], [
+                    'FM000 confirms that all nine files are selected. If FM113 reports an extra Time column, compare the time choices in Review Rows.',
+                    'FM000 dokuz dosyanın da seçili olduğunu doğrular. FM113 fazladan Time sütunu bildirirse Review Rows içindeki zaman seçimlerini karşılaştırın.',
+                ]),
+                pt('merge', ['Merge Files', 'Dosyaları birleştirme'], [
+                    'Start the first merge here. The original files stay unchanged.',
+                    'İlk birleştirmeyi bu düğmeyle başlatın. Kaynak dosyalar değişmeden kalır.',
                 ]),
             ],
         },
         {
             id: 'append',
-            tab: ['Side-by-side layout', 'Yan yana düzen'],
-            summary: [
-                'Layout switched to “Append columns (row index)”. The diagnostics now report that the row counts are not known yet and ask how shorter files should be filled.',
-                'Layout “Append columns (row index)” yapıldı. Tanılar artık satır sayılarının henüz bilinmediğini bildiriyor ve kısa dosyaların nasıl doldurulacağını soruyor.',
-            ],
+            tab: ['Side by side', 'Yan yana düzen'],
+            summary: ['Append columns matches row numbers. This view shows why a split recording needs Stack rows.',
+                'Append columns aynı numaralı satırları yan yana getirir. Bu görünüm, parçalı bir kayıtta neden Stack rows seçildiğini gösteriyor.'],
             points: [
-                pt('layout', ['Append columns', 'Append columns (sütun ekle)'], [
-                    'The parts are placed next to each other instead of one after another: the channels of every file become separate columns, matched by row number, not by time. Duplicate names get the file name as a prefix. This suits files that each hold different sensors of the same moment, not a split recording.',
-                    'Parçalar arka arkaya değil, yan yana konur: her dosyanın kanalları ayrı sütunlar olur ve satırlar zamana göre değil satır numarasına göre eşleşir. Aynı adlara dosya adı ön ek olarak eklenir. Bu düzen, her biri aynı anın farklı sensörlerini tutan dosyalar için uygundur; bölünmüş bir kayıt için değil.',
+                pt('layout', ['Append columns', 'Append columns'], [
+                    'Choose this layout for separate sensors sampled together. The first row of each file goes on the first output row, even if timestamps differ.',
+                    'Birlikte örneklenen ayrı sensörler için bu düzeni seçin. Zaman damgaları farklı olsa bile her dosyanın ilk satırı çıktının ilk satırına yerleşir.',
                 ]),
-                pt('fill', ['Short channels', 'Short channels (kısa kanallar)'], [
-                    'Files rarely have exactly the same number of rows. This setting fills the missing rows of shorter files: with zero, with the last value, or with a value you type. The merge stays blocked until you choose, because a filled value is not a measured one.',
-                    'Dosyaların satır sayıları nadiren tam aynıdır. Bu ayar kısa dosyaların eksik satırlarını doldurur: sıfırla, son değerle veya yazdığınız bir değerle. Seçim yapana kadar birleştirme engelli kalır, çünkü doldurulan değer ölçülmüş bir değer değildir.',
+                pt('fill', ['Short channels', 'Kısa kanalları tamamlama'], [
+                    'When lengths differ or are still estimates, choose how to fill the ends of shorter channels. Filled values affect statistics.',
+                    'Uzunluklar farklıysa veya yalnızca tahmin edilebiliyorsa kısa kanalların sonunun nasıl doldurulacağını seçin. Eklenen değerler istatistikleri etkiler.',
                 ]),
-                pt('files', ['The same nine files', 'Aynı dokuz dosya'], [
-                    'For this folder side-by-side is the wrong choice: all nine files hold the same three channels of one test. That is why the layout is switched back to Stack rows before merging.',
-                    'Bu klasör için yan yana düzen yanlış seçimdir: dokuz dosyanın hepsi aynı testin aynı üç kanalını tutar. Bu yüzden birleştirmeden önce düzen yeniden Stack rows yapılır.',
+                pt('files', ['Check the recording order', 'Kayıt sırasını kontrol edin'], [
+                    'These nine files cover successive time intervals. Switch back to Stack rows to keep their samples in sequence.',
+                    'Bu dokuz dosya art arda gelen zaman aralıklarını kapsıyor. Örnekleri sırasıyla birleştirmek için Stack rows’a dönün.',
                 ]),
             ],
         },
         {
             id: 'merged',
-            tab: ['After Merge Files', 'Merge Files sonrası'],
-            summary: [
-                'The nine parts were stacked into one dataset of 72 rows. The diagnostics explain what was adjusted on the way.',
-                'Dokuz parça 72 satırlık tek bir veri kümesine alt alta eklendi. Tanılar bu sırada nelerin düzeltildiğini açıklar.',
-            ],
+            tab: ['Merged result', 'Birleştirme sonucu'],
+            summary: ['Nine parts with eight samples each produced 72 rows and three columns. The clock restarted in each part.',
+                'Sekizer örnek içeren dokuz parça birleşince 72 satır ve üç sütun oluştu. Her parçanın başında saat sıfırlanmıştı.'],
             points: [
-                pt('diagnostics', ['What the merge reports', 'Birleştirmenin bildirdikleri'], [
-                    'Eight warnings say that the time axis was adjusted in eight files: every part started its clock at zero, so the time was continued instead of jumping back. Read warnings like this one by one; they tell you exactly where the joins are.',
-                    'Sekiz uyarı, sekiz dosyada zaman ekseninin düzeltildiğini söylüyor: her parça saatini sıfırdan başlatmış, bu yüzden zaman geriye sıçramak yerine devam ettirilmiş. Böyle uyarıları tek tek okuyun; birleşim noktalarının tam yerini söylerler.',
+                pt('diagnostics', ['Time adjustments', 'Zaman düzeltmeleri'], [
+                    'FM311 counts eight adjusted files. Each FM312 message names the source that was shifted so its clock continues from the previous file.',
+                    'FM311 sekiz dosyada zamanın düzeltildiğini bildirir. Her FM312 mesajı, zamanı önceki parçanın devamına kaydırılan kaynak dosyayı adıyla gösterir.',
                 ]),
                 pt('status', ['Result summary', 'Sonuç özeti'], [
-                    'The status line gives the size of the merged dataset. Compare it with the sum of the Rows column: 5 + 8 + 9 + … should give the same total.',
-                    'Durum satırı birleşik veri kümesinin boyutunu verir. Bunu Rows sütununun toplamıyla karşılaştırın: 5 + 8 + 9 + … aynı toplamı vermelidir.',
+                    'Last merged result shows the actual number of rows and columns. The first column is time, followed by acceleration and temperature.',
+                    'Last merged result gerçek satır ve sütun sayısını gösterir. İlk sütun zaman, diğer ikisi ivme ve sıcaklıktır.',
                 ]),
-                pt('merge', ['Merge again', 'Yeniden birleştir'], [
-                    'After a change in the order or the plan you can merge again; the new result replaces the previous one as the active source. Next, open the result in Time Graphics and zoom into a few joins.',
-                    'Sırada veya planda bir değişiklikten sonra yeniden birleştirebilirsiniz; yeni sonuç etkin kaynak olarak öncekinin yerini alır. Sonra sonucu Time Graphics’te açıp birkaç birleşim noktasına yakınlaşın.',
+                pt('merge', ['Refresh Result', 'Sonucu yenileme'], [
+                    'Update an edited plan immediately, or close and reopen the widget to refresh changes. New files wait for you to check Use. A missing selected file blocks the update.',
+                    'Değişiklikleri hemen uygulamak için Refresh Result’a basın veya pencereyi kapatıp yeniden açın. Yeni dosyaları eklemek için Use kutusunu işaretleyin. Seçili bir dosya eksikse güncelleme durur.',
                 ]),
             ],
         },

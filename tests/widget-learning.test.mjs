@@ -61,11 +61,20 @@ test('both languages have complete matching schemas and parseable equations', ()
     for (const guide of Object.values(WIDGET_LEARNING)) for (const lang of ['en', 'tr']) {
         const page = guide[lang]
         for (const field of ['intro', 'use']) assert.ok(page[field].length > 60, `${guide.id}.${lang}.${field}`)
-        for (const [field, minimum] of [['inputs', 1], ['controls', 3], ['concepts', 2], ['steps', 3], ['outputs', 1], ['pitfalls', 2]]) {
+        const required = [['inputs', 1], ['controls', 3], ['concepts', 2]]
+        if (guide.id === 'data_merger') {
+            assert.equal(page.example, undefined)
+            assert.deepEqual(page.steps, [])
+            assert.deepEqual(page.formulas, [])
+            assert.equal(CONCEPT_LABS[guide.id], undefined)
+        } else {
+            required.push(['steps', 3], ['outputs', 1], ['pitfalls', 2])
+            assert.ok(page.example.explanation && page.example.value)
+        }
+        for (const [field, minimum] of required) {
             assert.ok(page[field].length >= minimum, `${guide.id}.${lang}.${field}`)
             for (const row of page[field]) assert.ok(row.name && row.desc)
         }
-        assert.ok(page.example.explanation && page.example.value)
         for (const item of page.why || []) assert.ok(item.title && item.body.length > 60, `${guide.id}.${lang}.why`)
         for (const formula of page.formulas) assert.doesNotThrow(() => katex.renderToString(formula.latex, { throwOnError: true }))
         const seo = resolveRouteMeta(`/widgets/${guide.slug}`, lang)
@@ -85,7 +94,7 @@ test('every equation on a released guide names the control or readout it governs
         ['rotor_dynamics', lang, ROTOR_LEARNING[lang].formulas.items],
     ])
     for (const [id, lang, formulas] of pages) {
-        assert.ok(formulas.length > 0, `${id}.${lang} has no equations`)
+        if (id !== 'data_merger') assert.ok(formulas.length > 0, `${id}.${lang} has no equations`)
         for (const formula of formulas) assert.ok(formula.param?.trim(), `${id}.${lang}: "${formula.title}" needs a control/readout tag`)
     }
 })

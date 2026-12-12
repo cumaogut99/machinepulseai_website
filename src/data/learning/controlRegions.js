@@ -12,7 +12,9 @@ export const CONTROL_REGIONS = {
         {"name":"Source Folder and Scan Folder","regions":["folder","files"]},
         {"name":"Order and Auto sort","regions":["sort"]},
         {"name":"Table Preview and row layout","regions":["preview","rowlayout"]},
+        {"name":"Time axis in Review Rows","regions":["review"]},
         {"name":"Merge Plan","regions":["plan","layout","fill"]},
+        {"name":"Virtual multi-file analysis","regions":["virtual"]},
         {"name":"Diagnostics and Merge Files","regions":["diagnostics","merge","status"]},
     ],
     data_exporter: [

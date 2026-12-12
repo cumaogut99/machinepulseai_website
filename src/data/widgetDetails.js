@@ -139,44 +139,6 @@ const WIDGET_DETAILS = {
         },
     },
 
-    data_merger: {
-        slug: 'data-merger',
-        en: {
-            tagline: 'Stitches two data sources into one — either stacking runs on top of each other or joining different channels side by side.',
-            intro:
-                'Test campaigns rarely produce a single tidy file. The Data Merger joins two sources together in one of two ways. Vertical merging stacks repeated runs of the same channel layout end to end (concatenate by time) — useful when the same test was recorded several times. Horizontal merging places different channels of the same event side by side (align by time and join) — useful when two separate acquisition systems recorded different sensors. Either way, it lines up the time axes so channels with slightly different sample clocks still match up correctly.',
-            inputs: [
-                { name: 'Two datasets', desc: 'Either two runs with the same channels, or two sets of different channels from the same event.' },
-                { name: 'A merge direction', desc: 'Vertical (add more rows/time) or horizontal (add more channels/columns).' },
-            ],
-            steps: [
-                { step: 'Choose the two sources', detail: 'Select the datasets you want to combine.' },
-                { step: 'Pick the direction', detail: 'Vertical to append runs in time, or horizontal to join different channels.' },
-                { step: 'Align the time axes', detail: 'The merger matches timestamps so mismatched sample clocks still line up.' },
-            ],
-            outputs: [
-                { name: 'One combined dataset', desc: 'A single, time-aligned dataset you can analyse as a whole instead of file by file.' },
-            ],
-        },
-        tr: {
-            tagline: 'İki veri kaynağını tek kaynağa diker — ya koşuları üst üste yığarak ya da farklı kanalları yan yana birleştirerek.',
-            intro:
-                'Test kampanyaları nadiren tek ve derli toplu bir dosya üretir. File Merger iki kaynağı iki yoldan biriyle birleştirir. Dikey birleştirme, aynı kanal düzenindeki tekrarlı koşuları uç uca yığar (zamana göre art arda ekleme) — aynı testin birkaç kez kaydedildiği durumlarda kullanışlıdır. Yatay birleştirme, aynı olayın farklı kanallarını yan yana koyar (zamana göre hizalayıp birleştirme) — iki ayrı toplama sisteminin farklı sensörleri kaydettiği durumlarda kullanışlıdır. Her iki durumda da zaman eksenlerini hizalar; böylece örnekleme saatleri hafif farklı kanallar bile doğru eşleşir.',
-            inputs: [
-                { name: 'İki veri kümesi', desc: 'Ya aynı kanallara sahip iki koşu ya da aynı olaydan farklı kanalların iki kümesi.' },
-                { name: 'Bir birleştirme yönü', desc: 'Dikey (daha çok satır/zaman) veya yatay (daha çok kanal/sütun).' },
-            ],
-            steps: [
-                { step: 'İki kaynağı seçin', detail: 'Birleştirmek istediğiniz veri kümelerini seçin.' },
-                { step: 'Yönü seçin', detail: 'Koşuları zamanda eklemek için dikey, farklı kanalları birleştirmek için yatay.' },
-                { step: 'Zaman eksenlerini hizalayın', detail: 'Birleştirici zaman damgalarını eşler; uyumsuz örnekleme saatleri bile hizalanır.' },
-            ],
-            outputs: [
-                { name: 'Tek birleşik veri kümesi', desc: 'Dosya dosya değil, bütün olarak analiz edebileceğiniz zaman-hizalı tek bir veri kümesi.' },
-            ],
-        },
-    },
-
     random_generator: {
         slug: 'signal-generator',
         en: {

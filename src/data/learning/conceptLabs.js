@@ -27,7 +27,6 @@ const duration = model([
 
 export const CONCEPT_LABS = {
     file_reader: model([field('step', 'Uniform sample interval', 'Eşit örnek aralığı', 1, 0.1, 10, 0.1, 'ms')], ['Inferred sample rate', 'Çıkarılan örnekleme hızı'], 'Hz', ({ step }) => 1000 / step),
-    data_merger: model([field('first', 'First segment rows', 'İlk parça satırları', 60000, 10000, 100000, 10000), field('second', 'Second segment rows', 'İkinci parça satırları', 40000, 10000, 100000, 10000)], ['Appended rows', 'Eklenen satırlar'], '', ({ first, second }) => first + second),
     data_exporter: bytes, table_edit: bytes, merge_channels: bytes,
     random_generator: rms, frequency_domain: rms,
     normalization_scaling: { ...zscore, fields: zscore.fields.map((item) => item.key === 'value' ? { ...item, initial: 14 } : item) },

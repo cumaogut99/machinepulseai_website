@@ -156,16 +156,6 @@ const COPY_OVERRIDES = {
             theory: 'Uygulama paleti bu öğeyi doğrudan veritabanı erişimi için ayırır; ancak çalışma zamanı widgetı henüz mevcut değildir. Website uygulamayla eşleşirken bugün kullanılabilir izlenimi vermemek için burada planlanıyor olarak gösterilir.',
         },
     },
-    data_merger: {
-        en: {
-            summary: 'Inspects and merges every acquisition file in a folder into one MPAI dataset.',
-            theory: 'File Merger is the campaign-level importer for split recordings. It scans a folder, validates compatible channel layouts and produces one continuous MPAI dataset without requiring the operator to open files one by one.',
-        },
-        tr: {
-            summary: 'Bir klasördeki tüm ölçüm dosyalarını inceleyip tek bir MPAI veri kümesinde birleştirir.',
-            theory: 'File Merger, parçalara ayrılmış kayıtlar için kampanya düzeyinde içe aktarıcıdır. Bir klasörü tarar, uyumlu kanal düzenlerini doğrular ve operatörün dosyaları tek tek açmasına gerek kalmadan tek, sürekli bir MPAI veri kümesi üretir.',
-        },
-    },
     data_exporter: {
         en: { summary: 'Exports connected source channels to CSV, Parquet, Excel, HDF5, MAT or TDMS.' },
         tr: { summary: 'Bağlı kaynak kanallarını CSV, Parquet, Excel, HDF5, MAT veya TDMS olarak dışa aktarır.' },
