@@ -31,13 +31,26 @@ export const CORE_CONTENT_CATEGORIES = [
                 id: 'file_reader',
                 en: {
                     name: 'File Reader',
-                    summary: 'Loads CSV, Parquet, Excel, MPAI, TDMS and MDF files with a live preview and configurable parsing.',
+                    summary: 'Loads CSV, Excel, Parquet, MPAI, TDMS, DXD, MDF, WAV/FLAC, MATLAB, HDF5, UFF and CAN logs with a live preview and configurable parsing.',
                     theory: 'The File Reader is the entry point of almost every analysis pipeline. It memory-maps large files instead of loading them into RAM, so a 200 GB recording opens in seconds and stays well under 1 GB of memory. Industrial formats such as TDMS (National Instruments), MDF/MF4 (ASAM, used in automotive ECU logging) and the native MPAI container are read natively, alongside everyday CSV/Parquet/Excel. You can pick the delimiter, header row, decimal separator and time column before committing, and the preview shows you exactly how the data will be interpreted.',
                 },
                 tr: {
                     name: 'File Reader',
-                    summary: 'CSV, Parquet, Excel, MPAI, TDMS ve MDF dosyalarını canlı önizleme ve ayarlanabilir ayrıştırma ile yükler.',
+                    summary: 'CSV, Excel, Parquet, MPAI, TDMS, DXD, MDF, WAV/FLAC, MATLAB, HDF5, UFF ve CAN kayıtlarını canlı önizleme ve ayarlanabilir ayrıştırma ile yükler.',
                     theory: 'File Reader, neredeyse her analiz hattının giriş noktasıdır. Büyük dosyaları RAM\'e tümüyle yüklemek yerine bellek-eşlemli (memory-map) okur; böylece 200 GB\'lık bir kayıt saniyeler içinde açılır ve bellek kullanımı 1 GB\'ın çok altında kalır. TDMS (National Instruments), MDF/MF4 (otomotiv ECU kaydında kullanılan ASAM formatı) ve yerel MPAI konteyneri gibi endüstriyel formatlar; günlük CSV/Parquet/Excel ile birlikte doğal olarak okunur. Onaylamadan önce ayraç, başlık satırı, ondalık ayırıcı ve zaman sütununu seçebilirsiniz; önizleme verinin tam olarak nasıl yorumlanacağını gösterir.',
+                },
+            },
+            {
+                id: 'geometry_source',
+                en: {
+                    name: 'Geometry Source',
+                    summary: 'Imports test-object geometry from UFF, Nastran, mesh and CAD files, or builds it from nodes, lines and parts, for ODS and modal displays.',
+                    theory: 'Geometry Source publishes the 3D model that ODS and modal widgets animate. Node IDs from UFF, UNV and Nastran files let every measured channel land on the right point.',
+                },
+                tr: {
+                    name: 'Geometry Source',
+                    summary: 'ODS ve modal gösterimler için test nesnesi geometrisini UFF, Nastran, ağ ve CAD dosyalarından içe aktarır ya da düğüm, çizgi ve parçalardan oluşturur.',
+                    theory: 'Geometry Source, ODS ve modal widget’larının canlandırdığı 3D modeli yayımlar. UFF, UNV ve Nastran dosyalarındaki düğüm kimlikleri her ölçüm kanalının doğru noktaya oturmasını sağlar.',
                 },
             },
             {
@@ -70,12 +83,12 @@ export const CORE_CONTENT_CATEGORIES = [
                 id: 'random_generator',
                 en: {
                     name: 'Signal Generator',
-                    summary: 'Generates synthetic test signals: sine, cosine, square, sawtooth, triangle, chirp and noise.',
+                    summary: 'Generates known test recordings from scenes or channels, with speed profiles, separate clocks, sensor faults and automatic checks.',
                     theory: 'A controlled, known-good signal is invaluable for validating a processing chain, demonstrating a widget, or building a test rig before real hardware arrives. The generator produces classic waveforms with configurable frequency, amplitude, phase and sample rate, including swept-frequency chirps (ideal for testing order-tracking and FRF widgets) and several noise colors. Because the math is known exactly, you can verify that an FFT, filter or RMS calculation returns precisely what theory predicts.',
                 },
                 tr: {
                     name: 'Sinyal Üreteci',
-                    summary: 'Sentetik test sinyalleri üretir: sinüs, kosinüs, kare, testere, üçgen, chirp ve gürültü.',
+                    summary: 'Sahnelerden veya kanallardan, hız profilleri, ayrı saatler, sensör kusurları ve otomatik kontrollerle bilinen test kayıtları üretir.',
                     theory: 'Kontrollü ve doğruluğu bilinen bir sinyal; bir işlem zincirini doğrulamak, bir widget\'ı göstermek veya gerçek donanım gelmeden test düzeneği kurmak için paha biçilmezdir. Üreteç; frekans, genlik, faz ve örnekleme hızı ayarlanabilen klasik dalga formlarını üretir — order-tracking ve FRF widget\'larını test etmek için ideal olan taranan-frekans (chirp) ve çeşitli gürültü renkleri dahil. Matematik tam olarak bilindiğinden, bir FFT, filtre veya RMS hesabının teorinin öngördüğü değeri tam verip vermediğini doğrulayabilirsiniz.',
                 },
             },

@@ -27,8 +27,8 @@ import ROTOR_LEARNING from '../src/i18n/rotorDynamicsLearning.js'
 test('every in-scope ready widget has a complete authored course or existing flagship guide', () => {
     const specialized = new Set(['fft_spectrum', 'rotor_dynamics', ...VIBRATION_LEARNING_IDS])
     const scope = WIDGET_CATALOG.flatMap((category) => category.widgets.filter((widget) => !widget.phase))
-    assert.equal(scope.length, 49)
-    assert.equal(Object.keys(WIDGET_LEARNING).length, 36)
+    assert.equal(scope.length, 50)
+    assert.equal(Object.keys(WIDGET_LEARNING).length, 37)
     for (const widget of scope) {
         assert.ok(getWidgetDetailSlug(widget.id), `${widget.id} needs a route`)
         assert.ok(specialized.has(widget.id) || WIDGET_LEARNING[widget.id], `${widget.id} needs an authored course`)

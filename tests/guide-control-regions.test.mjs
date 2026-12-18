@@ -38,7 +38,7 @@ test('every moved control group has a measured screen region and retains all opt
 
 test('every guide uses either mapped control groups or authored region settings', () => {
     const authored = new Set(['fft_spectrum', 'rotor_dynamics', 'cross_spectrum'])
-    assert.equal(Object.keys(tours).length, 49)
+    assert.equal(Object.keys(tours).length, 50)
     for (const id of Object.keys(tours)) assert.ok(CONTROL_REGIONS[id] || authored.has(id), `${id} has no integrated guidance`)
     for (const [id, points] of Object.entries(FLAGSHIP_DETAILS)) {
         for (const [pointId, details] of Object.entries(points)) {

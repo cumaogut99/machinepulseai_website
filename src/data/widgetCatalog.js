@@ -157,8 +157,8 @@ const COPY_OVERRIDES = {
         },
     },
     data_exporter: {
-        en: { summary: 'Exports connected source channels to CSV, Parquet, Excel, HDF5, MAT or TDMS.' },
-        tr: { summary: 'Bağlı kaynak kanallarını CSV, Parquet, Excel, HDF5, MAT veya TDMS olarak dışa aktarır.' },
+        en: { summary: 'Exports connected channels and analysis results to fifteen formats, including CSV, Parquet, Excel, HDF5, MATLAB, WAV, MDF4, UFF and TDMS.' },
+        tr: { summary: 'Bağlı kanalları ve analiz sonuçlarını CSV, Parquet, Excel, HDF5, MATLAB, WAV, MDF4, UFF ve TDMS dahil on beş biçime aktarır.' },
     },
 }
 
@@ -278,13 +278,18 @@ const CATEGORY_BY_ID = new Map(WIDGET_CATEGORIES.map((item) => [item.id, item]))
 function category(id, widgets) {
     const meta = CATEGORY_BY_ID.get(id)
     if (!meta) throw new Error(`Missing website category metadata: ${id}`)
-    // A deferred category defers every widget it contains.
-    return { ...meta, widgets: meta.phase ? widgets.map((item) => ({ ...item, phase: meta.phase })) : widgets }
+    // A deferred category defers every widget it contains. Within a category,
+    // modules available today come first and later phases follow in order;
+    // the sort is stable, so the application's palette order is kept inside
+    // each group.
+    const scoped = meta.phase ? widgets.map((item) => ({ ...item, phase: meta.phase })) : widgets
+    return { ...meta, widgets: [...scoped].sort((a, b) => (a.phase ?? 0) - (b.phase ?? 0)) }
 }
 
-export const WIDGET_CATALOG = [
+const PALETTE_ORDER = [
     category('data_io', [
             widget('file_reader', 'File Reader'),
+            widget('geometry_source', 'Geometry Source'),
             widget('data_merger', 'File Merger'),
             widget('database_widget', 'Database'),
             widget('sensor_widget', 'Sensor Data'),
@@ -351,5 +356,8 @@ export const WIDGET_CATALOG = [
             widget('python_script', 'Python Script'),
     ]),
 ]
+
+// Categories available today are listed before deferred ones (stable sort).
+export const WIDGET_CATALOG = [...PALETTE_ORDER].sort((a, b) => (a.phase ?? 0) - (b.phase ?? 0))
 
 export default WIDGET_CATALOG
